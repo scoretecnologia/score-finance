@@ -586,3 +586,141 @@ export interface DREDrilldownResponse {
   items: DRETransactionItem[]
 }
 
+export type FinancialTitleType = 'payable' | 'receivable'
+export type FinancialTitleStatus = 'open' | 'paid' | 'cancelled'
+export type ComputedTitleStatus = 'overdue' | 'due_today' | 'upcoming' | 'paid' | 'cancelled'
+
+export interface LinkedTransactionSummary {
+  id: string
+  description: string
+  amount: number
+  date: string
+  account_id: string | null
+  account_name: string | null
+  source: string
+}
+
+export interface FinancialTitle {
+  id: string
+  company_id: string
+  type: FinancialTitleType
+  description: string
+  amount: number
+  currency: string
+  issue_date: string | null
+  due_date: string
+  status: FinancialTitleStatus
+  computed_status: ComputedTitleStatus
+  days_delta: number
+  paid_at: string | null
+  paid_amount: number | null
+  account_id: string | null
+  account_name: string | null
+  chart_account_id: string | null
+  chart_account_name: string | null
+  chart_account_code: string | null
+  cost_center_id: string | null
+  cost_center_name: string | null
+  payee_id: string | null
+  payee_name: string | null
+  transaction_id: string | null
+  transaction_created_by_settlement: boolean
+  linked_transaction: LinkedTransactionSummary | null
+  document_number: string | null
+  payment_method: string | null
+  notes: string | null
+  installment_group_id: string | null
+  installment_number: number | null
+  total_installments: number | null
+  attachment_count: number
+  created_at: string
+  updated_at: string
+}
+
+export interface FinancialTitleAttachment {
+  id: string
+  financial_title_id: string
+  filename: string
+  content_type: string
+  size: number
+  created_at: string
+}
+
+export interface FinancialTitlesSummary {
+  overdue_amount: number
+  overdue_count: number
+  due_today_amount: number
+  due_today_count: number
+  upcoming_amount: number
+  upcoming_count: number
+  open_amount: number
+  open_count: number
+  paid_amount: number
+  paid_count: number
+}
+
+export interface PaginatedFinancialTitles {
+  items: FinancialTitle[]
+  total: number
+  page: number
+  limit: number
+  summary: FinancialTitlesSummary
+}
+
+export interface MatchCandidate {
+  id: string
+  description: string
+  amount: number
+  date: string
+  type: string
+  source: string
+  account_id: string | null
+  account_name: string | null
+  payee_name: string | null
+  chart_account_name: string | null
+  is_exact_amount: boolean
+  days_diff: number
+}
+
+export interface FinancialTitleCreatePayload {
+  type: FinancialTitleType
+  description: string
+  amount: number
+  currency?: string
+  issue_date?: string | null
+  due_date: string
+  account_id?: string | null
+  chart_account_id?: string | null
+  cost_center_id?: string | null
+  payee_id?: string | null
+  document_number?: string | null
+  payment_method?: string | null
+  notes?: string | null
+  total_installments?: number
+  amount_mode?: 'installment' | 'total'
+}
+
+export interface FinancialTitleUpdatePayload {
+  description?: string
+  amount?: number
+  issue_date?: string | null
+  due_date?: string
+  account_id?: string | null
+  chart_account_id?: string | null
+  cost_center_id?: string | null
+  payee_id?: string | null
+  document_number?: string | null
+  payment_method?: string | null
+  notes?: string | null
+}
+
+export interface FinancialTitleSettlePayload {
+  mode: 'create_transaction' | 'link_transaction'
+  account_id?: string | null
+  paid_at?: string | null
+  paid_amount?: number | null
+  transaction_id?: string | null
+  sync_metadata?: boolean
+}
+
+

@@ -40,6 +40,9 @@
   "nav": {
     "dashboard": "Dashboard",
     "transactions": "Transactions",
+    "payables": "Accounts Payable",
+    "receivables": "Accounts Receivable",
+    "groupFinancial": "Financial",
     "creditCards": "Credit Cards",
     "importCreditCards": "Import Invoice",
     "accounts": "Accounts",

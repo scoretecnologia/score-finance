@@ -35,6 +35,14 @@ import type {
   DREDrilldownResponse,
   CostCenter,
   CreditCardInvoice,
+  FinancialTitle,
+  FinancialTitleAttachment,
+  FinancialTitleType,
+  FinancialTitleCreatePayload,
+  FinancialTitleUpdatePayload,
+  FinancialTitleSettlePayload,
+  PaginatedFinancialTitles,
+  MatchCandidate,
 } from '@/types'
 
 const api = axios.create({
@@ -1023,6 +1031,106 @@ export const invoicesApi = {
   getInvoiceTransactions: async (invoiceId: string): Promise<Transaction[]> => {
     const { data } = await api.get(`/invoices/${invoiceId}/transactions`)
     return data
+  },
+}
+
+// Financial Titles (Contas a Pagar / Contas a Receber)
+export const financialTitles = {
+  list: async (params: {
+    type: FinancialTitleType
+    status?: string
+    from?: string
+    to?: string
+    date_field?: 'due_date' | 'paid_at' | 'issue_date'
+    payee_id?: string
+    chart_account_id?: string
+    cost_center_id?: string
+    account_id?: string
+    q?: string
+    sort_by?: 'due_date' | 'amount' | 'description' | 'status' | 'paid_at'
+    sort_dir?: 'asc' | 'desc'
+    reference_date?: string
+    page?: number
+    limit?: number
+  }): Promise<PaginatedFinancialTitles> => {
+    const { data } = await api.get('/financial-titles', { params })
+    return data
+  },
+  get: async (id: string): Promise<FinancialTitle> => {
+    const { data } = await api.get(`/financial-titles/${id}`)
+    return data
+  },
+  create: async (payload: FinancialTitleCreatePayload): Promise<FinancialTitle[]> => {
+    const { data } = await api.post('/financial-titles', payload)
+    return data
+  },
+  update: async (
+    id: string,
+    payload: FinancialTitleUpdatePayload,
+    scope: 'single' | 'open_in_group' = 'single'
+  ): Promise<FinancialTitle> => {
+    const { data } = await api.patch(`/financial-titles/${id}`, payload, {
+      params: { scope },
+    })
+    return data
+  },
+  delete: async (
+    id: string,
+    scope: 'single' | 'open_in_group' = 'single'
+  ): Promise<{ deleted: number }> => {
+    const { data } = await api.delete(`/financial-titles/${id}`, {
+      params: { scope },
+    })
+    return data
+  },
+  matchCandidates: async (
+    id: string,
+    params?: { q?: string; account_id?: string; limit?: number }
+  ): Promise<MatchCandidate[]> => {
+    const { data } = await api.get(`/financial-titles/${id}/match-candidates`, { params })
+    return data
+  },
+  settle: async (id: string, payload: FinancialTitleSettlePayload): Promise<FinancialTitle> => {
+    const { data } = await api.post(`/financial-titles/${id}/settle`, payload)
+    return data
+  },
+  reopen: async (id: string, deleteCreatedTransaction = true): Promise<FinancialTitle> => {
+    const { data } = await api.post(`/financial-titles/${id}/reopen`, {
+      delete_created_transaction: deleteCreatedTransaction,
+    })
+    return data
+  },
+  attachments: {
+    list: async (titleId: string): Promise<FinancialTitleAttachment[]> => {
+      const { data } = await api.get(`/financial-titles/${titleId}/attachments`)
+      return data
+    },
+    upload: async (titleId: string, file: File): Promise<FinancialTitleAttachment> => {
+      const formData = new FormData()
+      formData.append('file', file)
+      const { data } = await api.post(`/financial-titles/${titleId}/attachments`, formData)
+      return data
+    },
+    downloadUrl: async (titleId: string, attachmentId: string): Promise<string> => {
+      const { data } = await api.get(`/financial-titles/${titleId}/attachments/${attachmentId}`, {
+        responseType: 'blob',
+      })
+      return URL.createObjectURL(data)
+    },
+    rename: async (
+      titleId: string,
+      attachmentId: string,
+      filename: string
+    ): Promise<FinancialTitleAttachment> => {
+      const { data } = await api.patch(
+        `/financial-titles/${titleId}/attachments/${attachmentId}`,
+        { filename }
+      )
+      return data
+    },
+    delete: async (titleId: string, attachmentId: string): Promise<void> => {
+      await api.delete(`/financial-titles/${titleId}/attachments/${attachmentId}`)
+    },
   },
 }
 

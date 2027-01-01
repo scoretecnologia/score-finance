@@ -30,6 +30,7 @@ from app.api.attachments import router as attachments_router
 from app.api.payees import router as payees_router
 from app.api.settings import router as settings_router
 from app.api.transactions import router as transactions_router
+from app.api.financial_titles import router as financial_titles_router
 from app.api.two_factor import router as two_factor_router
 from app.api.admin import router as admin_router, check_registration_enabled
 from app.api.companies import router as companies_router
@@ -113,6 +114,7 @@ app.include_router(cost_centers_router)
 app.include_router(chart_of_accounts_router)
 app.include_router(rules_router)
 app.include_router(transactions_router)
+app.include_router(financial_titles_router)
 app.include_router(import_router)
 app.include_router(import_logs_router)
 app.include_router(credit_card_invoices_router, prefix="/api/invoices", tags=["invoices"])

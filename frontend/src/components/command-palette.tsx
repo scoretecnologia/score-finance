@@ -9,6 +9,8 @@ import {
   CornerDownLeft,
   LayoutDashboard,
   ArrowLeftRight,
+  ArrowUpCircle,
+  ArrowDownCircle,
   Building2,
   Upload,
   SlidersHorizontal,
@@ -49,6 +51,8 @@ type StaticItem = {
 const NAV_ITEMS: StaticItem[] = [
   { id: 'nav-dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, path: '/', keywords: ['home', 'inicio', 'início'] },
   { id: 'nav-transactions', labelKey: 'nav.transactions', icon: ArrowLeftRight, path: '/transactions', keywords: ['tx', 'transacoes', 'transações'] },
+  { id: 'nav-payables', labelKey: 'nav.payables', icon: ArrowUpCircle, path: '/payables', keywords: ['contas a pagar', 'pagar', 'boletos', 'fornecedores', 'payables'] },
+  { id: 'nav-receivables', labelKey: 'nav.receivables', icon: ArrowDownCircle, path: '/receivables', keywords: ['contas a receber', 'receber', 'cobrancas', 'clientes', 'receivables'] },
   { id: 'nav-accounts', labelKey: 'nav.accounts', icon: Building2, path: '/accounts', keywords: ['contas'] },
   { id: 'nav-import', labelKey: 'nav.import', icon: Upload, path: '/import', keywords: ['csv', 'ofx', 'importar'] },
   { id: 'nav-assets', labelKey: 'nav.assets', icon: Landmark, path: '/assets', keywords: ['patrimonio', 'patrimônio'] },

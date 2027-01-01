@@ -29,6 +29,8 @@ import { ShellLogo } from '@/components/shell-logo'
 import {
   LayoutDashboard,
   ArrowLeftRight,
+  ArrowUpCircle,
+  ArrowDownCircle,
   Building,
   Building2,
   SlidersHorizontal,
@@ -72,6 +74,9 @@ type NavItem =
 const navItems: NavItem[] = [
   { type: 'link', key: 'dashboard',    path: '/',             icon: LayoutDashboard },
   { type: 'link', key: 'transactions', path: '/transactions', icon: ArrowLeftRight },
+  { type: 'separator', labelKey: 'nav.groupFinancial' },
+  { type: 'link', key: 'payables',     path: '/payables',     icon: ArrowUpCircle },
+  { type: 'link', key: 'receivables',  path: '/receivables',  icon: ArrowDownCircle },
   { type: 'separator', labelKey: 'nav.groupAccounts' },
   { type: 'link', key: 'accounts',     path: '/accounts',     icon: Building2 },
   { type: 'link', key: 'import',       path: '/import',       icon: Upload },

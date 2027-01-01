@@ -40,6 +40,9 @@
   "nav": {
     "dashboard": "Painel",
     "transactions": "Lançamentos",
+    "payables": "Contas a Pagar",
+    "receivables": "Contas a Receber",
+    "groupFinancial": "Financeiro",
     "creditCards": "Lançamentos fatura",
     "creditCardInvoices": "Faturas consolidadas",
     "importCreditCards": "Importar fatura",

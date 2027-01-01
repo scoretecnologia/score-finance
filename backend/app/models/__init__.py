@@ -21,6 +21,8 @@ from app.models.goal import Goal
 from app.models.cost_center import CostCenter
 from app.models.credit_card_invoice import CreditCardInvoice
 from app.models.company_setting import CompanySetting
+from app.models.financial_title import FinancialTitle
+from app.models.financial_title_attachment import FinancialTitleAttachment
 
 __all__ = [
     "Company",
@@ -47,4 +49,6 @@ __all__ = [
     "CostCenter",
     "CreditCardInvoice",
     "CompanySetting",
+    "FinancialTitle",
+    "FinancialTitleAttachment",
 ]

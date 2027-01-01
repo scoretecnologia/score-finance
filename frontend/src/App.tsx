@@ -13,6 +13,8 @@ const SetupPage = lazy(() => import('@/pages/setup'))
 const LoginPage = lazy(() => import('@/pages/login'))
 const DashboardPage = lazy(() => import('@/pages/dashboard'))
 const TransactionsPage = lazy(() => import('@/pages/transactions'))
+const PayablesPage = lazy(() => import('@/pages/payables'))
+const ReceivablesPage = lazy(() => import('@/pages/receivables'))
 const AccountsPage = lazy(() => import('@/pages/accounts'))
 const AccountDetailPage = lazy(() => import('@/pages/account-detail'))
 const ImportPage = lazy(() => import('@/pages/import'))
@@ -70,6 +72,8 @@ function App() {
                   >
                     <Route path="/" element={<DashboardPage />} />
                     <Route path="/transactions" element={<TransactionsPage />} />
+                    <Route path="/payables" element={<PayablesPage />} />
+                    <Route path="/receivables" element={<ReceivablesPage />} />
                     <Route path="/accounts" element={<AccountsPage />} />
                     <Route path="/accounts/:id" element={<AccountDetailPage />} />
                     <Route path="/credit-cards" element={<CreditCardsPage />} />
