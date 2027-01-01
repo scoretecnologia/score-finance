@@ -518,6 +518,7 @@ function TransactionForm({
             value={chartAccountId}
             onChange={(e) => setChartAccountId(e.target.value)}
             disabled={!!transaction?.transfer_pair_id || readOnly}
+            align="end"
           />
         </div>
       </div>
